@@ -1,6 +1,6 @@
-Welcome to the cloud-computing wiki!
+**Welcome to the cloud-computing wiki!**
 
----
+
 
 This WIKI discusses mostly deployments of clusters and virtual instances.
 
