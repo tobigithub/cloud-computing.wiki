@@ -1,1 +1,5 @@
-Sidebar
+*  cloud-computing [Home](https://github.com/tobigithub/cloud-computing/wiki)
+*  cloud-computing [Amazon](https://github.com/tobigithub/cloud-computing/amazon)
+*  cloud-computing [Azure](https://github.com/tobigithub/cloud-computing/azure)
+*  cloud-computing [Google](https://github.com/tobigithub/cloud-computing/google)
+*  cloud-computing [STRIDES](https://github.com/tobigithub/cloud-computing/nih-strides)
