@@ -11,18 +11,18 @@ ls -l
 drwxr-xr-x 6 tkind tkind   4096 May  5 13:15 slurm-gcp
 ```
 
-2) Define configurations for the SLURM deployment
+2) Define configurations for the SLURM deployment. Zones are important in terms of price and also availability of services. Not all zones have all available computational capacity. California has higher energy prices and is therefore more expensive on a daily basis. Recommendations for the US are us-central1-a, us-central1-b. Check [zones](https://cloud.google.com/compute/docs/regions-zones)
 ```
-# a unique name for your cluster deployment.
+# a unique name for your cluster deployment, ie "small-deployment"
 export CLUSTER_DEPLOY_NAME="cluster-deployment-name"
 
-# a unique name for your cluster.
+# a unique name for your cluster, ie "small-cluster"
 export CLUSTER_NAME="cluster-name"
 
-# the region where you deploy the cluster
+# the region where you deploy the cluster, ie "us-central1"
 export CLUSTER_REGION="cluster-region"
 
-#  the zone where you deploy the cluster.
+#  the zone where you deploy the cluster, ie "a", "b", "c"
 export CLUSTER_ZONE="cluster-zone"
 
 ```
