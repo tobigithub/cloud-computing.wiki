@@ -1,8 +1,13 @@
-**Google Cloud Platform (GCP)**
+**Google Cloud Platform (GCP)**  
+---
 
-
+Instructions for launching a slurm cluster on GCP
+````
+git clone https://github.com/SchedMD/slurm-gcp.git
+````
 
 ---
+
 **Links:**  
 [GCP Showcase](https://cloud.google.com/blog/products/gcp/guest-post-using-gcp-for-massive-drug-discovery-virtual-screening) - Drug virtual screening with 16,000 CPU cores
 
