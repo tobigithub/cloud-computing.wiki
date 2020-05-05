@@ -1,18 +1,31 @@
 **Google Cloud Platform (GCP)**  
 ---
 
-Instructions for launching a slurm cluster on GCP  
+Instructions for launching a slurm cluster on GCP [[LINK]](https://cloud.google.com/solutions/deploying-slurm-cluster-compute-engine)
 
-
-
-1) Clone the appropriate github code  
+1) Clone the appropriate github code from the google [cloud shell](https://cloud.google.com/shell)
 ```
 git clone https://github.com/SchedMD/slurm-gcp.git
 
 ls -l
 drwxr-xr-x 6 tkind tkind   4096 May  5 13:15 slurm-gcp
 ```
-2) 
+
+2) Define configurations for the SLURM deployment
+```
+# a unique name for your cluster deployment.
+export CLUSTER_DEPLOY_NAME="cluster-deployment-name"
+
+# a unique name for your cluster.
+export CLUSTER_NAME="cluster-name"
+
+# the region where you deploy the cluster
+export CLUSTER_REGION="cluster-region"
+
+#  the zone where you deploy the cluster.
+export CLUSTER_ZONE="cluster-zone"
+
+```
 
 ---
 
