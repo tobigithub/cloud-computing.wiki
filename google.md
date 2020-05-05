@@ -13,6 +13,8 @@
 [ShedMD GCP](https://github.com/SchedMD/slurm-gcp) - The developer of SLURM for GCP on Github  
 [SLURM GCP](https://groups.google.com/forum/#!forum/google-cloud-slurm-discuss) - Discussion of SLURM on Google Cloud  
 [Fluid Dynamics Slurm](https://console.cloud.google.com/marketplace/details/fluid-cluster-ops/fluid-slurm-gcp) - Fluid Dynamics supported SLURM deployment on GCP  
+[CloudyCluster](https://console.cloud.google.com/marketplace/details/omnibond/cloudycluster) - System for deployment of millions of CPU cores on the Google Cloud  
+[CloudyCluster Guide](http://docs.gcp.cloudycluster.com/gcp-quickstart-deployment-guide/) - Deployment guide for Omnibond CloudyCluster  
 
 **Videos:**  
 []() - NA
