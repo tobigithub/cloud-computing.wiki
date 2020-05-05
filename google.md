@@ -1,10 +1,18 @@
 **Google Cloud Platform (GCP)**  
 ---
 
-Instructions for launching a slurm cluster on GCP
-````
+Instructions for launching a slurm cluster on GCP  
+
+
+
+1) Clone the appropriate github code  
+```
 git clone https://github.com/SchedMD/slurm-gcp.git
-````
+
+ls -l
+drwxr-xr-x 6 tkind tkind   4096 May  5 13:15 slurm-gcp
+```
+2) 
 
 ---
 
