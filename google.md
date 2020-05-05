@@ -26,7 +26,7 @@ export CLUSTER_REGION="us-central1"
 export CLUSTER_ZONE="b"
 ```
 
-Switch to slurm-gcp and copy the YAML configuration file
+3) Switch to slurm-gcp and copy the YAML configuration file to a new file (may-deployment.yaml)
 ```
 cd slurm-gcp
 cp slurm-cluster.yaml ${CLUSTER_DEPLOY_NAME}.yaml
@@ -36,7 +36,30 @@ cp slurm-cluster.yaml ${CLUSTER_DEPLOY_NAME}.yaml
 >scripts  slurm-cluster.yaml  slurm.jinja  slurm.jinja.schema  tf
 ```
 
+4) Check the quotas in the google cloud terminal, for example  with a limit of 10 high-memory-nodes, one can not exceed the limit unless a quota increase is requested. Depending on the account details or limits in the specific region this might be declined. 
+```
+# us-central1	a, b, c, f	Council Bluffs, Iowa, USA
+# us-east1	b, c, d	Moncks Corner, South Carolina, USA
+# us-east4	a, b, c	Ashburn, Northern Virginia, USA
+# us-west1	a, b, c	The Dalles, Oregon, USA
+# us-west2	a, b, c	Los Angeles, California, USA
+# us-west3	a, b, c	Salt Lake City, Utah, USA
+# us-west4	a, b, c	Las Vegas, Nevada, USA
 
+# output current quotas to the console
+gcloud compute regions describe us-central1
+
+# save current quotas for regions of interest in date stamped file
+gcloud compute regions describe us-west1 > us-west1-may5-2020.txt
+gcloud compute regions describe us-central1 > us-central1-may5-2020.txt
+``` 
+
+
+5) Edit the new YAML file (here may-deployment.yaml) for the environment. The types are defined in the file slurm.jinja.schema. For price savings and definitions check the preemptible instance guide [[LINK]](https://cloud.google.com/compute/docs/instances/preemptible)
+
+
+````
+````
 
 ---
 
