@@ -4,7 +4,7 @@
 
 ---
 **Links:**  
-[Showcase](https://cloud.google.com/blog/products/gcp/guest-post-using-gcp-for-massive-drug-discovery-virtual-screening) - Text
+[GCP Showcase](https://cloud.google.com/blog/products/gcp/guest-post-using-gcp-for-massive-drug-discovery-virtual-screening) - Drug virtual screening with 16,000 CPU cores
 
 **Slurm on Google Cloud**  
 [Google Code Labs](https://codelabs.developers.google.com/codelabs/hpc-slurm-on-gcp/#0) - Deploy an Auto-Scaling HPC Cluster with Slurm  
@@ -15,5 +15,4 @@
 [Fluid Dynamics Slurm](https://console.cloud.google.com/marketplace/details/fluid-cluster-ops/fluid-slurm-gcp) - Fluid Dynamics supported SLURM deployment on GCP  
 
 **Videos:**  
-
-[]() - Text
+[]() - NA
