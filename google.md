@@ -4,7 +4,7 @@
 
 ---
 **Links:**  
-[]() - Text
+[Showcase](https://cloud.google.com/blog/products/gcp/guest-post-using-gcp-for-massive-drug-discovery-virtual-screening) - Text
 
 **Slurm on Google Cloud**  
 [Google Code Labs](https://codelabs.developers.google.com/codelabs/hpc-slurm-on-gcp/#0) - Deploy an Auto-Scaling HPC Cluster with Slurm  
