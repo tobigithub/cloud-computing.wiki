@@ -75,6 +75,11 @@ partitions :
     zone              : us-central1-b
 ````
 
+6) Check the current configuration is OK.
+
+```
+gcloud config get-value core/project
+```
 
 ---
 **Mounting SSDs on local VMs**  
