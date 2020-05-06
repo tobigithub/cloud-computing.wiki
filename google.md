@@ -61,6 +61,61 @@ gcloud compute regions describe us-central1 > us-central1-may5-2020.txt
 ````
 ````
 
+
+---
+**Mounting SSDs on local VMs**  
+Mounting local NVME or SCSI SSDs on VMs requires some legwork [[LINK]](https://cloud.google.com/compute/docs/disks/local-ssd) including formatting and mounting the disks so it can be used. Some SSDs are utilized as scratch space, so they may be erased when the VM is powered down. Here backup options may help.
+
+1) Show existing drives and folders
+```
+>df -h
+tkind@n1-highcpu-96:~$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+udev             43G     0   43G   0% /dev
+tmpfs           8.5G  1.3M  8.5G   1% /run
+/dev/sda1       9.6G  1.5G  8.1G  15% /
+tmpfs            43G     0   43G   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+tmpfs            43G     0   43G   0% /sys/fs/cgroup
+/dev/sda15      105M  3.6M  101M   4% /boot/efi
+/dev/loop0       94M   94M     0 100% /snap/core/9066
+/dev/loop1       55M   55M     0 100% /snap/core18/1754
+/dev/loop2       99M   99M     0 100% /snap/google-cloud-sdk/129
+tmpfs           8.5G     0  8.5G   0% /run/user/1001
+````
+
+2) Show all block devices
+````
+>lsblk
+tkind@n1-highcpu-96:~$ lsblk
+NAME    MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
+loop0     7:0    0 93.9M  1 loop /snap/core/9066
+loop1     7:1    0   55M  1 loop /snap/core18/1754
+loop2     7:2    0 98.4M  1 loop /snap/google-cloud-sdk/129
+sda       8:0    0   10G  0 disk 
+├─sda1    8:1    0  9.9G  0 part /
+├─sda14   8:14   0    4M  0 part 
+└─sda15   8:15   0  106M  0 part /boot/efi
+nvme0n1 259:0    0  375G  0 disk 
+````
+3) format the disk with the zfs or ext4 filesystem (see [benchmark](https://www.phoronix.com/scan.php?page=article&item=ubuntu1910-ext4-zfs&num=1))
+
+````
+tkind@n1-highcpu-96:~$ sudo mkfs.ext4 -F /dev/nvme0n1
+mke2fs 1.44.1 (24-Mar-2018)
+Discarding device blocks: done                            
+Creating filesystem with 98304000 4k blocks and 24576000 inodes
+Filesystem UUID: 1c52a58d-19bd-4dc8-a69b-40dabb08e0eb
+Superblock backups stored on blocks: 
+        32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208, 
+        4096000, 7962624, 11239424, 20480000, 23887872, 71663616, 78675968
+Allocating group tables: done                            
+Writing inode tables: done                            
+Creating journal (262144 blocks): done
+Writing superblocks and filesystem accounting information: done     
+````
+
+
 ---
 
 **Links:**  
