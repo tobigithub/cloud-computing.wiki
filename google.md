@@ -140,6 +140,61 @@ tmpfs           8.5G     0  8.5G   0% /run/user/1001
 /dev/nvme0n1    369G   69M  350G   1% /mnt/disks/local-ssd
 ````
 
+6) Check NVME SSD speed using hdparm (requires sudo)
+````
+tkind@n1-highcpu-96:/mnt/disks/local-ssd$ sudo hdparm -t /dev/nvme0n1
+/dev/nvme0n1:
+ Timing buffered disk reads: 2114 MB in  3.00 seconds = 704.12 MB/sec
+````
+
+7) Check disk throughput and latency
+
+```
+# check throughput for standard tmp drive
+>dd if=/dev/zero of=/tmp/test1.img bs=1G count=1 oflag=dsync
+1073741824 bytes (1.1 GB, 1.0 GiB) copied, 9.92531 s, 108 MB/s
+
+# check latency for standard tmp drive
+>dd if=/dev/zero of=/tmp/test2.img bs=512 count=1000 oflag=dsync
+512000 bytes (512 kB, 500 KiB) copied, 1.66345 s, 308 kB/s 
+
+# check throughput for NVME SSD 
+tkind@n1-highcpu-96:/mnt/disks/local-ssd$ sudo  dd if=/dev/zero of=/mnt/disks/local-ssd/test1.img bs=1G count=1 oflag=dsync
+1073741824 bytes (1.1 GB, 1.0 GiB) copied, 3.76973 s, 285 MB/s
+
+# check latency for NVME SSD (which is lower than the standard disk, mmmh)
+tkind@n1-highcpu-96:/mnt/disks/local-ssd$ sudo dd if=/dev/zero of=/mnt/disks/local-ssd/test2.img bs=512 count=1000 oflag=dsync
+512000 bytes (512 kB, 500 KiB) copied, 7.3838 s, 69.3 kB/s
+
+# remove test files
+rm test1.img 
+rm test2.img
+```
+
+8) Most importantly, allow access for all users
+````
+sudo chmod a+w /mnt/disks/local-ssd
+````
+
+9) Create fstab entry so the SSD can be mounted on restart without fail
+
+````
+tkind@n1-highcpu-96:/mnt/disks/local-ssd$ cat /etc/fstab
+LABEL=cloudimg-rootfs   /        ext4   defaults        0 0
+LABEL=UEFI      /boot/efi       vfat    defaults        0 0
+tkind@n1-highcpu-96:/mnt/disks/local-ssd$ 
+
+
+echo UUID=`sudo blkid -s UUID -o value /dev/md0` /mnt/disks/local-ssd ext4 discard,defaults,nofail 0 2 | sudo tee -a /etc/fstab
+
+tkind@n1-highcpu-96:/mnt/disks/local-ssd$ cat /etc/fstab
+LABEL=cloudimg-rootfs   /        ext4   defaults        0 0
+LABEL=UEFI      /boot/efi       vfat    defaults        0 0
+UUID= /mnt/disks/local-ssd ext4 discard,defaults,nofail 0 2
+````
+
+
+
 
 ---
 
