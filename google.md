@@ -67,6 +67,7 @@ zone                    : us-central1-b
 controller_machine_type : n1-standard-4
 login_machine_type      : n1-standard-4
 compute_image_machine_type  : n1-highcpu-96
+controller_disk_size_gb   : 20
 
 partitions :
   - name              : work
@@ -86,7 +87,6 @@ gcloud deployment-manager deployments \
     --project="$(gcloud config get-value core/project)" \
     create $CLUSTER_DEPLOY_NAME \
     --config ${CLUSTER_DEPLOY_NAME}.yaml \
-    --preview
 ```
 which should bring up a message similar to:
 
@@ -105,7 +105,19 @@ small-cluster-network                     compute.v1.network     IN_PREVIEW  [] 
 small-cluster-us-central1                 compute.v1.subnetwork  IN_PREVIEW  []      CREATE_OR_ACQUIRE
 small-cluster-us-central1-router          compute.v1.router      IN_PREVIEW  []      CREATE_OR_ACQUIRE
 ````
+8) Check the current deployment in the "[Deployment Manager](https://console.cloud.google.com/dm/deployments)". Be aware that a cluster deployment will take a while and can also silently fail. So inside the deployment manager we select the activated slurm setup and individually can investigate.
 
+```
+Config
+View
+Imports
+etc/cgroup.conf.tpl
+etc/compute-fluentd.conf.tpl
+etc/controller-fluentd.conf.tpl
+etc/slurm.conf.tpl
+etc/slurmdbd.conf.tpl
+
+```
 
 
 ---
