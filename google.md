@@ -115,6 +115,31 @@ Creating journal (262144 blocks): done
 Writing superblocks and filesystem accounting information: done     
 ````
 
+4) Create a directory to mount, here the name is "local-ssd"
+```
+sudo mkdir -p /mnt/disks/local-ssd
+```
+
+5) Mount the disk (here nvme0n1) to the directory (/mnt/disks/local-ssd) and confirm with df -H or df -h
+````
+sudo mount /dev/nvme0n1 /mnt/disks/local-ssd
+
+tkind@n1-highcpu-96:~$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+udev             43G     0   43G   0% /dev
+tmpfs           8.5G  1.3M  8.5G   1% /run
+/dev/sda1       9.6G  1.5G  8.1G  15% /
+tmpfs            43G     0   43G   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+tmpfs            43G     0   43G   0% /sys/fs/cgroup
+/dev/sda15      105M  3.6M  101M   4% /boot/efi
+/dev/loop0       94M   94M     0 100% /snap/core/9066
+/dev/loop1       55M   55M     0 100% /snap/core18/1754
+/dev/loop2       99M   99M     0 100% /snap/google-cloud-sdk/129
+tmpfs           8.5G     0  8.5G   0% /run/user/1001
+/dev/nvme0n1    369G   69M  350G   1% /mnt/disks/local-ssd
+````
+
 
 ---
 
