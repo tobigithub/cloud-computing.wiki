@@ -55,10 +55,24 @@ gcloud compute regions describe us-central1 > us-central1-may5-2020.txt
 ``` 
 
 
-5) Edit the new YAML file (here may-deployment.yaml) for the environment. The types are defined in the file slurm.jinja.schema. For price savings and definitions check the preemptible instance guide [[LINK]](https://cloud.google.com/compute/docs/instances/preemptible)
-
+5) Edit the new YAML file (here may-deployment.yaml) for the environment. The types are defined in the file slurm.jinja.schema. For price savings and definitions check the preemptible instance guide [[LINK]](https://cloud.google.com/compute/docs/instances/preemptible). The [default_users] field may have to be modified.
 
 ````
+# show current edits
+cat may-deployment.yaml
+
+# edit the following variables
+cluster_name            : small-cluster
+zone                    : us-central1-b
+controller_machine_type : n1-standard-4
+login_machine_type      : n1-standard-4
+compute_image_machine_type  : n1-highcpu-96
+
+partitions :
+  - name              : work
+    machine_type      : n1-highcpu-96
+    max_node_count    : 10
+    zone              : us-central1-b
 ````
 
 
