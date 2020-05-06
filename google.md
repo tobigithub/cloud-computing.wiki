@@ -1,7 +1,7 @@
 **Google Cloud Platform (GCP)**  
 ---
 
-Instructions for launching a slurm cluster on GCP [[LINK]](https://cloud.google.com/solutions/deploying-slurm-cluster-compute-engine)
+Instructions for launching a slurm cluster on GCP [[LINK]](https://cloud.google.com/solutions/deploying-slurm-cluster-compute-engine). This requires activation of the free cloud shell (upper right corner). Additional tools such as Midnight Commander and key bindings have to be configured in the cloud shell. Appropriate ssh keys may have to be available. 
 
 1) Clone the appropriate github code from the google [cloud shell](https://cloud.google.com/shell)
 ```
@@ -75,11 +75,38 @@ partitions :
     zone              : us-central1-b
 ````
 
-6) Check the current configuration is OK.
+6) Check in the cloud shell that the current configuration is OK.
 
 ```
 gcloud config get-value core/project
 ```
+7) Deploy the modified YAML script in the cloud shell. Verify that the environmental variables are set correctly (env).
+```
+gcloud deployment-manager deployments \
+    --project="$(gcloud config get-value core/project)" \
+    create $CLUSTER_DEPLOY_NAME \
+    --config ${CLUSTER_DEPLOY_NAME}.yaml \
+    --preview
+```
+which should bring up a message similar to:
+
+```
+Your active configuration is: [cloudshell-XXX]
+The fingerprint of the deployment is 'XXX'
+Waiting for create [operation-XXX]...done.
+Create operation operation-XXX completed successfully.
+NAME                                      TYPE                   STATE       ERRORS  INTENT
+small-cluster-all-internal-firewall-rule  compute.v1.firewall    IN_PREVIEW  []      CREATE_OR_ACQUIRE
+small-cluster-allow-iap                   compute.v1.firewall    IN_PREVIEW  []      CREATE_OR_ACQUIRE
+small-cluster-compute-0-image             compute.v1.instance    IN_PREVIEW  []      CREATE_OR_ACQUIRE
+small-cluster-controller                  compute.v1.instance    IN_PREVIEW  []      CREATE_OR_ACQUIRE
+small-cluster-login0                      compute.v1.instance    IN_PREVIEW  []      CREATE_OR_ACQUIRE
+small-cluster-network                     compute.v1.network     IN_PREVIEW  []      CREATE_OR_ACQUIRE
+small-cluster-us-central1                 compute.v1.subnetwork  IN_PREVIEW  []      CREATE_OR_ACQUIRE
+small-cluster-us-central1-router          compute.v1.router      IN_PREVIEW  []      CREATE_OR_ACQUIRE
+````
+
+
 
 ---
 **Mounting SSDs on local VMs**  
