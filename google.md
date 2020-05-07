@@ -105,7 +105,7 @@ small-cluster-network                     compute.v1.network     IN_PREVIEW  [] 
 small-cluster-us-central1                 compute.v1.subnetwork  IN_PREVIEW  []      CREATE_OR_ACQUIRE
 small-cluster-us-central1-router          compute.v1.router      IN_PREVIEW  []      CREATE_OR_ACQUIRE
 ````
-8) Check the current deployment in the "[Deployment Manager](https://console.cloud.google.com/dm/deployments)". Be aware that a cluster deployment will take a while and can also silently fail. So inside the deployment manager we select the activated slurm setup and individually can investigate.
+8) Check the current deployment in the "[Deployment Manager](https://console.cloud.google.com/dm/deployments)". Be aware that a cluster deployment will take a while and can also silently fail. So inside the deployment manager we select the activated slurm setup and individually can investigate. If the slurm cluster is not deployed yet (--preview) then we need to deploy it in the Deployment Manager or via the cloud shell (see [deployment functions](https://cloud.google.com/sdk/gcloud/reference/deployment-manager/deployments).
 
 ```
 Config
