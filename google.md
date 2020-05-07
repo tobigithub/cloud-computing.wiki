@@ -119,6 +119,23 @@ etc/slurmdbd.conf.tpl
 
 ```
 
+9) login into controller node (check the controller name and the region and zone) 
+```
+gcloud compute ssh ${CLUSTER_NAME}-login0 --zone ${CLUSTER_REGION}-${CLUSTER_ZONE}
+```
+
+10) perform work
+```
+sinfo
+```
+
+11) Delete cluster
+```
+gcloud deployment-manager deployments delete slurm
+````
+
+
+
 
 ---
 **Mounting SSDs on local VMs**  
