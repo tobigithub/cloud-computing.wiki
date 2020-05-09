@@ -286,5 +286,8 @@ UUID= /mnt/disks/local-ssd ext4 discard,defaults,nofail 0 2
 [CloudyCluster](https://console.cloud.google.com/marketplace/details/omnibond/cloudycluster) - System for deployment of millions of CPU cores on the Google Cloud  
 [CloudyCluster Guide](http://docs.gcp.cloudycluster.com/gcp-quickstart-deployment-guide/) - Deployment guide for Omnibond CloudyCluster  
 
+**SLURM and SLURM array jobs**  
+[SLURM array](https://docs.rc.fas.harvard.edu/kb/submitting-large-numbers-of-jobs/) - submitting a large number of jobs to slurm
+
 **Videos:**  
 []() - NA
