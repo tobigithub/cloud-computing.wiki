@@ -287,7 +287,12 @@ UUID= /mnt/disks/local-ssd ext4 discard,defaults,nofail 0 2
 [CloudyCluster Guide](http://docs.gcp.cloudycluster.com/gcp-quickstart-deployment-guide/) - Deployment guide for Omnibond CloudyCluster  
 
 **SLURM and SLURM array jobs**  
-[SLURM array](https://docs.rc.fas.harvard.edu/kb/submitting-large-numbers-of-jobs/) - submitting a large number of jobs to slurm
+[SLURM array](https://docs.rc.fas.harvard.edu/kb/submitting-large-numbers-of-jobs/) - submitting a large number of jobs to slurm on FASRC cluster  
+[Array jobs at PITT.edu](https://crc.pitt.edu/multiplejobs) - Submitting multiple jobs with arrays and wraps  
+[Array jobs at Tntech](https://its.tntech.edu/display/MON/Submitting+Groups+of+HPC+Jobs+with+Job+Arrays) - Submitting Groups of HPC Jobs with Job Arrays  
+[Array job at SchedMD](https://slurm.schedmd.com/job_array.html) - Slurm Array job definitions at SchedMD  
+[Array jobs at KU](https://crc.ku.edu/hpc/how-to/arrays) - SLURM array job examples at KU.edu  
+[Array jobs at UFL](https://help.rc.ufl.edu/doc/SLURM_Job_Arrays) - SLURM array job examples at UFL  
 
 **Videos:**  
-[]() - NA
+  
