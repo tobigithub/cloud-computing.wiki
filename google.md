@@ -86,7 +86,7 @@ gcloud config get-value core/project
 gcloud deployment-manager deployments \
     --project="$(gcloud config get-value core/project)" \
     create $CLUSTER_DEPLOY_NAME \
-    --config ${CLUSTER_DEPLOY_NAME}.yaml \
+    --config ${CLUSTER_DEPLOY_NAME}.yaml 
 ```
 which should bring up a message similar to:
 
